@@ -107,3 +107,36 @@ variable "private_endpoint_subnet_prefix" {
   type        = string
   default     = "10.10.3.0/24"
 }
+# ==========================================
+# Compute configuration
+# ==========================================
+
+variable "existing_app_service_plan_name" {
+  description = "Existing Linux App Service Plan"
+  type        = string
+  default     = "plan-energy-monitoring"
+}
+
+variable "existing_app_service_plan_resource_group" {
+  description = "Resource group of the existing plan"
+  type        = string
+  default     = "rg-energy-monitoring"
+}
+
+variable "backend_image_tag" {
+  description = "Backend Docker image version"
+  type        = string
+  default     = "v2"
+}
+
+variable "frontend_image_tag" {
+  description = "Frontend Docker image version"
+  type        = string
+  default     = "v2"
+}
+
+variable "ingestion_api_key" {
+  description = "API key for sensor data ingestion"
+  type        = string
+  sensitive   = true
+}

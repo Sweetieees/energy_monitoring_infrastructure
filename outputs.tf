@@ -82,3 +82,65 @@ output "postgres_private_ip" {
   description = "PostgreSQL private endpoint IP address"
   value       = azurerm_private_endpoint.postgres.private_service_connection[0].private_ip_address
 }
+
+# ==========================================
+# Key Vault Outputs
+# ==========================================
+
+output "key_vault_name" {
+  description = "Azure Key Vault name"
+  value       = azurerm_key_vault.main.name
+}
+
+output "key_vault_id" {
+  description = "Azure Key Vault resource ID"
+  value       = azurerm_key_vault.main.id
+}
+
+output "key_vault_uri" {
+  description = "Azure Key Vault URI"
+  value       = azurerm_key_vault.main.vault_uri
+}
+
+# ==========================================
+# Backend Web App outputs
+# ==========================================
+
+output "backend_app_name" {
+  description = "Name of the backend Azure Web App"
+  value       = azurerm_linux_web_app.backend.name
+}
+
+output "backend_app_id" {
+  description = "Resource ID of the backend Web App"
+  value       = azurerm_linux_web_app.backend.id
+}
+
+output "backend_url" {
+  description = "Public HTTPS URL of the backend API"
+  value       = "https://${azurerm_linux_web_app.backend.default_hostname}"
+}
+
+output "backend_health_url" {
+  description = "Backend health check endpoint"
+  value       = "https://${azurerm_linux_web_app.backend.default_hostname}/api/health"
+}
+
+# ==========================================
+# Frontend outputs
+# ==========================================
+
+output "frontend_app_name" {
+  description = "Name of the frontend App Service"
+  value       = azurerm_linux_web_app.frontend.name
+}
+
+output "frontend_app_id" {
+  description = "Resource ID of the frontend App Service"
+  value       = azurerm_linux_web_app.frontend.id
+}
+
+output "frontend_url" {
+  description = "Public HTTPS URL of the frontend"
+  value       = local.frontend_url
+}
