@@ -123,3 +123,32 @@ resource "azurerm_monitor_diagnostic_setting" "key_vault" {
     category = "AuditEvent"
   }
 }
+
+resource "azurerm_monitor_metric_alert" "backend_latency" {
+  name                = "alert-energycloud-backend-latency"
+  resource_group_name = "rg-energycloud-prod"
+  scopes = [
+    "/subscriptions/6875cf3d-9a7a-4ca4-bab1-e65f8083da25/resourceGroups/rg-energycloud-prod/providers/Microsoft.Web/sites/api-energy-6875cf3d9a"
+  ]
+
+  description   = "Detects high average backend response times."
+  severity      = 2
+  enabled       = true
+  frequency     = "PT5M"
+  window_size   = "PT5M"
+  auto_mitigate = true
+
+  criteria {
+    metric_namespace = "Microsoft.Web/sites"
+    metric_name      = "AverageResponseTime"
+    aggregation      = "Average"
+    operator         = "GreaterThan"
+    threshold        = 2
+  }
+
+  tags = {
+    environment = "prod"
+    project     = "energycloud"
+    owner       = "energycloud-team11"
+  }
+}
