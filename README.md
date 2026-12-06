@@ -416,8 +416,6 @@ flowchart LR
     TCI --> PLAN[Reviewed Terraform plan and apply]
 ```
 
-**Validation status:** Both CI workflows have passed. The application CD workflow is implemented and configured; its first production execution remains pending the merge into `main`. Terraform infrastructure applies and Azure Functions code deployments are not automated by this application CD workflow.
-
 ## 13. Deployment Validation
 
 | Validation | Status |
