@@ -126,7 +126,7 @@ variable "existing_app_service_plan_resource_group" {
 variable "backend_image_tag" {
   description = "Backend Docker image version"
   type        = string
-  default     = "v2"
+  default     = "v3"
 }
 
 variable "frontend_image_tag" {

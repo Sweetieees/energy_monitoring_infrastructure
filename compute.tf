@@ -117,6 +117,10 @@ resource "azurerm_linux_web_app" "backend" {
 
     # Cross-Origin Resource Sharing
     FRONTEND_ORIGINS = local.frontend_url
+
+    # Application monitoring
+    APPLICATIONINSIGHTS_CONNECTION_STRING = azurerm_application_insights.main.connection_string
+    OTEL_SERVICE_NAME                     = "energycloud-backend"
   }
 
   tags = local.common_tags

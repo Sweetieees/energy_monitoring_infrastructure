@@ -101,6 +101,8 @@ resource "azurerm_linux_function_app" "main" {
     minimum_tls_version = "1.2"
     ftps_state          = "Disabled"
 
+    application_insights_connection_string = azurerm_application_insights.main.connection_string
+
     application_stack {
       python_version = "3.12"
     }

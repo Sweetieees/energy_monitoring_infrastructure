@@ -176,3 +176,36 @@ output "function_app_url" {
   description = "Azure Function App URL"
   value       = "https://${azurerm_linux_function_app.main.default_hostname}"
 }
+
+# ------------------------------------------------------------
+# Monitoring outputs
+# ------------------------------------------------------------
+
+output "log_analytics_workspace_id" {
+  description = "Resource ID of the Log Analytics Workspace"
+  value       = azurerm_log_analytics_workspace.main.id
+}
+
+output "log_analytics_workspace_name" {
+  description = "Name of the Log Analytics Workspace"
+  value       = azurerm_log_analytics_workspace.main.name
+}
+
+output "log_analytics_workspace_customer_id" {
+  description = "Workspace ID used for log queries"
+  value       = azurerm_log_analytics_workspace.main.workspace_id
+}
+
+# ------------------------------------------------------------
+# Application Insights outputs
+# ------------------------------------------------------------
+
+output "application_insights_id" {
+  description = "Resource ID of Application Insights"
+  value       = azurerm_application_insights.main.id
+}
+
+output "application_insights_name" {
+  description = "Name of Application Insights"
+  value       = azurerm_application_insights.main.name
+}
