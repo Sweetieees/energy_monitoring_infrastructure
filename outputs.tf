@@ -144,3 +144,35 @@ output "frontend_url" {
   description = "Public HTTPS URL of the frontend"
   value       = local.frontend_url
 }
+# ==========================================
+# Azure Functions Outputs
+# ==========================================
+
+output "function_storage_account_name" {
+  description = "Azure Functions runtime storage account"
+  value       = azurerm_storage_account.functions.name
+}
+
+output "function_identity_id" {
+  description = "Function managed identity resource ID"
+  value       = azurerm_user_assigned_identity.functions.id
+}
+
+output "function_identity_client_id" {
+  description = "Function managed identity client ID"
+  value       = azurerm_user_assigned_identity.functions.client_id
+}
+output "function_app_name" {
+  description = "Azure Function App name"
+  value       = azurerm_linux_function_app.main.name
+}
+
+output "function_app_id" {
+  description = "Azure Function App resource ID"
+  value       = azurerm_linux_function_app.main.id
+}
+
+output "function_app_url" {
+  description = "Azure Function App URL"
+  value       = "https://${azurerm_linux_function_app.main.default_hostname}"
+}
