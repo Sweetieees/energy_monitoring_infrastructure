@@ -471,6 +471,11 @@ https://github.com/Sweetieees/energy_monitoring_system
 
 **JUNIA ISEN Lille — Team 11**
 
+1. Gifty Naa Teki AKUETTEH
+2. Nisy Adjei ACHEAMPONG
+3. Gabriel Nii Attoh QUAYE
+4. Derrick MARFO
+
 Cloud Computing Project — Academic Year 2026–2027
 
 Infrastructure designed and deployed for academic and educational purposes.
