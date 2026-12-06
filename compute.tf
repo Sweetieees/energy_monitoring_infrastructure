@@ -136,7 +136,8 @@ resource "azurerm_linux_web_app" "backend" {
 
   lifecycle {
     ignore_changes = [
-      tags["hidden-link: /app-insights-resource-id"]
+      tags["hidden-link: /app-insights-resource-id"],
+      site_config[0].application_stack[0].docker_image_name
     ]
   }
 }
@@ -207,4 +208,10 @@ resource "azurerm_linux_web_app" "frontend" {
   depends_on = [
     azurerm_role_assignment.frontend_acr_pull
   ]
+
+  lifecycle {
+    ignore_changes = [
+      site_config[0].application_stack[0].docker_image_name
+    ]
+  }
 }
