@@ -10,6 +10,7 @@ This repository contains the Terraform configuration used to provision, configur
 
 - Provision reproducible cloud infrastructure using Terraform.
 - Deploy containerized applications on Azure.
+- Automate application integration and deployment using GitHub Actions.
 - Secure communication between application and data services.
 - Implement managed identities and least-privilege access.
 - Automate sensor data ingestion.
@@ -98,12 +99,15 @@ flowchart TB
 | Application Insights | Application performance monitoring |
 | Azure Monitor | Operational alerting |
 | Azure Cost Management | Budget and spending visibility |
+| Azure Policy | Resource tagging compliance auditing |
 
 ## 4. Repository Structure
 
 ```text
 energy_monitoring_infrastructure/
 ├── .github/
+│   └── workflows/
+│       └── terraform-ci.yml
 ├── bootstrap/
 ├── docs/
 ├── environments/
@@ -348,6 +352,10 @@ Common tags are applied to the primary Terraform-managed resources.
 | `project` | `energycloud` |
 | `owner` | `energycloud-team11` |
 
+### Azure Policy
+
+A Terraform-managed custom Azure Policy definition and resource-group assignment (`audit-environment-tag`) audit resources for a missing `environment` tag. The assignment has been deployed and verified. The audit effect reports noncompliance rather than blocking resource creation.
+
 ### Cost Optimization
 
 The project implements the following cost-control measures:
@@ -365,7 +373,50 @@ Budget alerts provide spending notifications rather than automatically stopping 
 
 The ingestion cap may also be exceeded temporarily because enforcement is not instantaneous.
 
-## 12. Deployment Validation
+## 12. Continuous Integration and Continuous Deployment (CI/CD)
+
+### Infrastructure Continuous Integration
+
+The infrastructure repository uses GitHub Actions (`.github/workflows/terraform-ci.yml`) to automatically check Terraform formatting, initialization and configuration validity. The workflow has successfully passed on the feature branch and pull request targeting `main`.
+
+Infrastructure changes are reviewed through pull requests before merging into the protected `main` branch. Terraform plans are reviewed before applying infrastructure changes.
+
+### Application CI/CD
+
+The application repository uses a separate GitHub Actions workflow (`.github/workflows/application-ci.yml`). Continuous integration runs automated FastAPI tests, Python syntax checks, frontend production builds and Docker image builds.
+
+The production deployment job is configured to run following successful CI on pushes to `main`. It authenticates to Azure using OpenID Connect (OIDC), builds versioned frontend and backend container images, pushes them to Azure Container Registry, updates the App Services and performs post-deployment checks.
+
+### Secure Deployment Identity
+
+A dedicated user-assigned managed identity (`id-energycloud-github-deploy`) authenticates GitHub Actions through a federated credential restricted to the application repository's `main` branch. No long-lived Azure client secret is required.
+
+| Role | Scope | Purpose |
+|---|---|---|
+| `AcrPush` | EnergyCloud container registry | Push application container images |
+| `Website Contributor` | Backend App Service | Update backend deployment |
+| `Website Contributor` | Frontend App Service | Update frontend deployment |
+
+The deployment identity, federated credential and role assignments were configured using Azure CLI and are not currently managed by Terraform.
+
+### Separation of Infrastructure and Application Releases
+
+Terraform manages the infrastructure configuration, while GitHub Actions manages application container releases. Terraform lifecycle rules ignore changes to deployed container image versions so subsequent infrastructure updates do not revert application releases.
+
+```mermaid
+flowchart LR
+    PR[Application pull request] --> CI[Automated tests and builds]
+    CI --> REVIEW[Review and merge to main]
+    REVIEW --> CD[Production deployment]
+    CD --> OIDC[Azure OIDC authentication]
+    OIDC --> ACR[Azure Container Registry]
+    ACR --> APP[Frontend and backend App Services]
+    APP --> CHECK[Post-deployment checks]
+    IPR[Infrastructure pull request] --> TCI[Terraform validation]
+    TCI --> PLAN[Reviewed Terraform plan and apply]
+```
+
+## 13. Deployment Validation
 
 | Validation | Status |
 |---|---|
@@ -381,9 +432,14 @@ The ingestion cap may also be exceeded temporarily because enforcement is not in
 | PostgreSQL diagnostic logging | Verified |
 | Azure Functions diagnostic logging | Verified |
 | Resource tagging | Verified |
+| Azure Policy assignment | Verified |
 | Monthly budget creation | Verified |
+| Infrastructure GitHub Actions CI | Passed |
+| Application GitHub Actions CI | Passed |
+| Azure OIDC deployment identity and scoped RBAC | Configured |
+| Automated production application deployment | Pending first main-branch run |
 
-## 13. Security Considerations
+## 14. Security Considerations
 
 The following files must not be committed to the repository:
 
@@ -397,23 +453,28 @@ The following files must not be committed to the repository:
 
 The Terraform provider lock file should be version-controlled to support reproducible deployments.
 
-## 14. Known Limitations and Future Improvements
+## 15. Known Limitations and Future Improvements
 
 - Advanced Application Insights telemetry delivery and distributed tracing validation remain pending.
 - Key Vault audit log delivery has not yet been confirmed.
 - The backend metric alert and monthly budget were configured through the Azure Portal and are not currently managed by Terraform.
 - Some Azure-generated monitoring resources do not carry the common project tags.
-- Future improvements could include automated CI/CD deployment, additional alert rules, disaster recovery and further infrastructure hardening.
+- Future improvements could include additional alert rules, disaster recovery and further infrastructure hardening.
 
-## 15. Related Application
+## 16. Related Application
 
 The EnergyCloud application source code is maintained in the following repository:
 
 https://github.com/Sweetieees/energy_monitoring_system
 
-## 16. Project Team
+## 17. Project Team
 
 **JUNIA ISEN Lille — Team 11**
+
+1. Gifty Naa Teki AKUETTEH
+2. Nisy Adjei ACHEAMPONG
+3. Gabriel Nii Attoh QUAYE
+4. Derrick MARFO
 
 Cloud Computing Project — Academic Year 2026–2027
 
