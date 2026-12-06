@@ -133,6 +133,12 @@ resource "azurerm_linux_web_app" "backend" {
     azurerm_private_dns_zone_virtual_network_link.postgres_private_link,
     azurerm_subnet_network_security_group_association.app
   ]
+
+  lifecycle {
+    ignore_changes = [
+      tags["hidden-link: /app-insights-resource-id"]
+    ]
+  }
 }
 
 # ==========================================
